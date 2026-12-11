@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "wheelie",
+	"version": "${version}",
+	"name": "Wheelie",
+	"description": "A prize wheel and a pick-1-to-5 reveal game. Press G to open.",
+	"authors": ["floplingg"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.flop.wheelie.WheelieClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
