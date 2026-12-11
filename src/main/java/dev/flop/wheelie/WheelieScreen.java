@@ -7,9 +7,9 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -354,19 +354,20 @@ public class WheelieScreen extends Screen {
 		int s = sliceUnderPointer();
 		if (s != lastTickSlice) {
 			lastTickSlice = s;
-			play(PositionedSoundInstance.ui(SoundEvents.BLOCK_NOTE_BLOCK_HAT, 1.8f));
+			play(SoundEvents.BLOCK_NOTE_BLOCK_HAT.value(), 0.6f, 1.8f);
 		}
 		if (p >= 1.0) {
 			spinning = false;
 			WheelieConfig.Option o = sliceOpts.get(pickSlice);
 			result = (o.name == null || o.name.isBlank() ? "?" : o.name.trim()) + "!";
-			play(PositionedSoundInstance.ui(SoundEvents.ENTITY_PLAYER_LEVELUP, 1.0f));
+			play(SoundEvents.ENTITY_PLAYER_LEVELUP, 0.8f, 1.0f);
 			setListActive(true);
 		}
 	}
 
-	private static void play(PositionedSoundInstance s) {
-		MinecraftClient.getInstance().getSoundManager().play(s);
+	private static void play(SoundEvent sound, float volume, float pitch) {
+		MinecraftClient mc = MinecraftClient.getInstance();
+		if (mc.player != null) mc.player.playSound(sound, volume, pitch);
 	}
 
 	// =====================================================================
@@ -410,7 +411,7 @@ public class WheelieScreen extends Screen {
 
 			if (i == winner && back && i == picked && !winSoundPlayed) {
 				winSoundPlayed = true;
-				play(PositionedSoundInstance.ui(SoundEvents.ENTITY_PLAYER_LEVELUP, 1.0f));
+				play(SoundEvents.ENTITY_PLAYER_LEVELUP, 0.8f, 1.0f);
 			}
 
 			if (t >= 0 && i == picked) {
